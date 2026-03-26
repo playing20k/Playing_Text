@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Text Editor</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f4f4;
+    }
+
+    header {
+      background: #333;
+      color: white;
+      padding: 10px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button {
+      padding: 6px 10px;
+      border: none;
+      cursor: pointer;
+      background: #555;
+      color: white;
+      border-radius: 4px;
+    }
+
+    button:hover {
+      background: #777;
+    }
+
+    #editor {
+      width: 100%;
+      height: calc(100vh - 50px);
+      padding: 15px;
+      border: none;
+      outline: none;
+      resize: none;
+      font-size: 16px;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <button onclick="newFile()">New</button>
+  <button onclick="saveFile()">Save</button>
+  <button onclick="loadFile()">Load</button>
+</header>
+
+<textarea id="editor" placeholder="Start typing..."></textarea>
+
+<script>
+  function newFile() {
+    if (confirm("Clear the editor?")) {
+      document.getElementById("editor").value = "";
+    }
+  }
+
+  function saveFile() {
+    const text = document.getElementById("editor").value;
+    const blob = new Blob([text], { type: "text/plain" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "my-text.txt";
+    a.click();
+  }
+
+  function loadFile() {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = ".txt";
+
+    input.onchange = e => {
+      const file = e.target.files[0];
+      const reader = new FileReader();
+
+      reader.onload = event => {
+        document.getElementById("editor").value = event.target.result;
+      };
+
+      reader.readAsText(file);
+    };
+
+    input.click();
+  }
+
+  function formatText(type) {
+    const textarea = document.getElementById("editor");
+    const start = textarea.selectionStart;
+    const end = textarea.selectionEnd;
+    const selected = textarea.value.substring(start, end);
+
+    let formatted;
+
+    textarea.setRangeText(formatted);
+  }
+</script>
+
+</body>
+</html>
